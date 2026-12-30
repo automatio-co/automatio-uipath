@@ -1,4 +1,5 @@
 using System.Activities;
+using System.Activities.DesignViewModels;
 using System.Data;
 using System.Net;
 using System.Reflection;
@@ -7,6 +8,7 @@ using System.Security;
 using System.Text;
 using System.Text.Json.Nodes;
 using Automatio.Agent.Activities;
+using Automatio.Agent.Activities.ViewModels;
 using Xunit;
 
 // The activities reach the network through one static door, so the tests take turns.
@@ -198,5 +200,32 @@ public class ActivityTests
             string[] Arguments(Type type, Type kind) => type.GetProperties().Where(p => kind.IsAssignableFrom(p.PropertyType)).Select(p => p.Name).Order().ToArray();
             Assert.Equal(Arguments(activity, typeof(Argument)), fields.GetProperties().Where(p => p.PropertyType.IsGenericType && p.PropertyType.Name.StartsWith("Design") && p.PropertyType.Name.Contains("Argument")).Select(p => p.Name).Order());
         }
+    }
+
+    /// <summary>Studio calls InitializeModel when it draws a card. An error there leaves the card without fields.</summary>
+    [Fact]
+    public void StudioGetsNamesHintsAndOrderOfEveryField()
+    {
+        var types = typeof(RunAgentTask).Assembly.GetExportedTypes().Where(t => !t.IsAbstract && t.IsSubclassOf(typeof(AutomatioViewModel))).ToArray();
+        Assert.Equal(5, types.Length);
+        foreach (var type in types)
+        {
+            var model = (AutomatioViewModel)Activator.CreateInstance(type, DispatchProxy.Create<IDesignServices, NoServices>())!;
+            type.GetMethod("InitializeModel", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(model, null);
+            var fields = type.GetProperties().Where(p => p.DeclaringType!.Assembly == type.Assembly).Select(p => (DesignProperty)p.GetValue(model)!).ToArray();
+            Assert.All(fields, field =>
+            {
+                Assert.False(string.IsNullOrEmpty(field.DisplayName));
+                Assert.False(string.IsNullOrEmpty(field.Tooltip));
+                Assert.Contains(field.Category, new[] { "Input", "Options", "Output" });
+            });
+            Assert.Equal(fields.Length, fields.Select(field => field.OrderIndex).Distinct().Count());
+            Assert.Equal(2, fields.Count(field => field.IsRequired && field.IsPrincipal));
+        }
+    }
+
+    public class NoServices : DispatchProxy
+    {
+        protected override object? Invoke(MethodInfo? method, object?[]? arguments) => null;
     }
 }
