@@ -4,7 +4,7 @@ Give a task to an [Automatio](https://automatio.ai) agent from a UiPath workflow
 
 ## What you need
 
-- UiPath Studio 24.10 or newer, or Studio Web. Windows and cross-platform projects both work.
+- UiPath Studio 25.10 or newer, with a cross-platform or a Windows project, in Visual Basic or C#. The package is built for .NET 8, so projects made with 24.10 can use it too, but we did not test that version.
 - An API key. Create one at [automatio.ai](https://automatio.ai/integrations?tab=api-keys). Tick **Agent runs** for tasks and **Data tools** for the other activities, and set a credit limit on the key.
 
 Each call spends credits of the account the key belongs to.
