@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Category" xml:space="preserve"><value>Automatio</value></data>
+  <data name="RunAgentTask_Name" xml:space="preserve"><value>Run Agent Task</value></data>
+  <data name="RunAgentTask_Description" xml:space="preserve"><value>Gives an agent a goal in plain words and waits for the answer. The agent searches the web and reads pages on its own.</value></data>
+  <data name="GetAgentTask_Name" xml:space="preserve"><value>Get Agent Task</value></data>
+  <data name="GetAgentTask_Description" xml:space="preserve"><value>Reads the status and the answer of a task that was started earlier.</value></data>
+  <data name="SearchWeb_Name" xml:space="preserve"><value>Search the Web</value></data>
+  <data name="SearchWeb_Description" xml:space="preserve"><value>Searches the web and returns the results as a table.</value></data>
+  <data name="ReadWebPage_Name" xml:space="preserve"><value>Read Web Page</value></data>
+  <data name="ReadWebPage_Description" xml:space="preserve"><value>Reads the main text of a public web page as Markdown.</value></data>
+  <data name="TakeWebScreenshot_Name" xml:space="preserve"><value>Take Web Screenshot</value></data>
+  <data name="TakeWebScreenshot_Description" xml:space="preserve"><value>Takes a picture of a public web page and saves it if you name a file.</value></data>
+</root>

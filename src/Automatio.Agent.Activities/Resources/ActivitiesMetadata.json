@@ -1,0 +1,50 @@
+{
+  "resourceManagerName": "Automatio.Agent.Activities.Resources.Texts",
+  "activities": [
+    {
+      "fullName": "Automatio.Agent.Activities.RunAgentTask",
+      "shortName": "RunAgentTask",
+      "displayNameKey": "RunAgentTask_Name",
+      "descriptionKey": "RunAgentTask_Description",
+      "categoryKey": "Category",
+      "iconKey": "automatio.svg",
+      "viewModelType": "Automatio.Agent.Activities.ViewModels.RunAgentTaskViewModel"
+    },
+    {
+      "fullName": "Automatio.Agent.Activities.GetAgentTask",
+      "shortName": "GetAgentTask",
+      "displayNameKey": "GetAgentTask_Name",
+      "descriptionKey": "GetAgentTask_Description",
+      "categoryKey": "Category",
+      "iconKey": "automatio.svg",
+      "viewModelType": "Automatio.Agent.Activities.ViewModels.GetAgentTaskViewModel"
+    },
+    {
+      "fullName": "Automatio.Agent.Activities.SearchWeb",
+      "shortName": "SearchWeb",
+      "displayNameKey": "SearchWeb_Name",
+      "descriptionKey": "SearchWeb_Description",
+      "categoryKey": "Category",
+      "iconKey": "automatio.svg",
+      "viewModelType": "Automatio.Agent.Activities.ViewModels.SearchWebViewModel"
+    },
+    {
+      "fullName": "Automatio.Agent.Activities.ReadWebPage",
+      "shortName": "ReadWebPage",
+      "displayNameKey": "ReadWebPage_Name",
+      "descriptionKey": "ReadWebPage_Description",
+      "categoryKey": "Category",
+      "iconKey": "automatio.svg",
+      "viewModelType": "Automatio.Agent.Activities.ViewModels.ReadWebPageViewModel"
+    },
+    {
+      "fullName": "Automatio.Agent.Activities.TakeWebScreenshot",
+      "shortName": "TakeWebScreenshot",
+      "displayNameKey": "TakeWebScreenshot_Name",
+      "descriptionKey": "TakeWebScreenshot_Description",
+      "categoryKey": "Category",
+      "iconKey": "automatio.svg",
+      "viewModelType": "Automatio.Agent.Activities.ViewModels.TakeWebScreenshotViewModel"
+    }
+  ]
+}
